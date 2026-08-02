@@ -68,14 +68,6 @@ logging. Your goals default to **1350 kcal** and **75 g protein** and are editab
 
 ---
 
-## Notes
-- **First user setup is automatic:** a profile row is created the first time you sign in.
-- **History is permanent** unless you delete an entry yourself.
-- **Shared vs. custom foods:** the seeded foods are read-only and shared; anything you
-  add in the Foods tab is private to you and fully editable.
-- **Supabase free tier** covers a personal tracker comfortably. Its built-in email has a
-  low hourly send limit, which is plenty for signing yourself in.
-
 ## Run locally (optional, needs Node 18+)
 ```
 npm install
