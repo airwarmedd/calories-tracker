@@ -40,6 +40,7 @@ export default function Analytics() {
 
   const calGoal = profile?.calorie_goal ?? 1350;
   const proGoal = profile?.protein_goal ?? 75;
+  const fibGoal = profile?.fibre_goal ?? 30;
 
   const series = useMemo(() => {
     const map = new Map<string, LogEntry[]>();
@@ -48,7 +49,7 @@ export default function Analytics() {
       arr.push(l);
       map.set(l.log_date, arr);
     }
-    const out: { date: string; label: string; calories: number; protein: number }[] = [];
+    const out: { date: string; label: string; calories: number; protein: number; fibre: number }[] = [];
     for (let i = range.days - 1; i >= 0; i--) {
       const d = new Date();
       d.setDate(d.getDate() - i);
@@ -59,6 +60,7 @@ export default function Analytics() {
         label: d.toLocaleDateString("en-IN", { day: "numeric", month: "short" }),
         calories: round(t.calories),
         protein: round(t.protein, 1),
+        fibre: round(t.fibre, 1),
       });
     }
     return out;
@@ -69,6 +71,8 @@ export default function Analytics() {
   const avgPro = logged.length ? round(logged.reduce((s, d) => s + d.protein, 0) / logged.length, 1) : 0;
   const proHit = logged.filter((d) => d.protein >= proGoal).length;
   const calWithin = logged.filter((d) => d.calories > 0 && d.calories <= calGoal).length;
+  const avgFib = logged.length ? round(logged.reduce((s, d) => s + d.fibre, 0) / logged.length, 1) : 0;
+  const fibHit = logged.filter((d) => d.fibre >= fibGoal).length;
 
   return (
     <div>
@@ -99,10 +103,12 @@ export default function Analytics() {
         </div>
       ) : (
         <div className="flex flex-col gap-4">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <Summary label="Avg calories" value={avgCal} unit="kcal" />
             <Summary label="Avg protein" value={avgPro} unit="g" />
+            <Summary label="Avg fibre" value={avgFib} unit="g" />
             <Summary label="Protein goal hit" value={proHit} unit={`/ ${logged.length} d`} />
+            <Summary label="Fibre goal hit" value={fibHit} unit={`/ ${logged.length} d`} />
             <Summary label="Within calories" value={calWithin} unit={`/ ${logged.length} d`} />
           </div>
 
@@ -131,6 +137,21 @@ export default function Analytics() {
               <Bar dataKey="protein" radius={[4, 4, 0, 0]}>
                 {series.map((d, i) => (
                   <Cell key={i} fill={d.protein >= proGoal ? "var(--accent)" : "var(--accent-dim)"} />
+                ))}
+              </Bar>
+            </BarChart>
+          </ChartCard>
+
+          <ChartCard title="Daily fibre" goal={fibGoal} goalLabel={`goal ${fibGoal}g`}>
+            <BarChart data={series} margin={{ top: 8, right: 4, left: -18, bottom: 0 }}>
+              <CartesianGrid vertical={false} stroke="var(--line)" />
+              <XAxis dataKey="label" tick={{ fontSize: 10, fill: "var(--muted)" }} interval="preserveStartEnd" tickLine={false} axisLine={false} />
+              <YAxis tick={{ fontSize: 10, fill: "var(--muted)" }} tickLine={false} axisLine={false} />
+              <Tooltip content={<ChartTip unit="g" />} cursor={{ fill: "var(--surface-2)" }} />
+              <ReferenceLine y={fibGoal} stroke="var(--muted)" strokeDasharray="4 4" />
+              <Bar dataKey="fibre" radius={[4, 4, 0, 0]}>
+                {series.map((d, i) => (
+                  <Cell key={i} fill={d.fibre >= fibGoal ? "var(--accent)" : "var(--accent-dim)"} />
                 ))}
               </Bar>
             </BarChart>

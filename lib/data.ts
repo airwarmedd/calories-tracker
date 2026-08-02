@@ -27,6 +27,7 @@ export async function getProfile(): Promise<Profile | null> {
     name: user.email?.split("@")[0] ?? null,
     calorie_goal: 1350,
     protein_goal: 75,
+    fibre_goal: 30,
     units: "kg",
   };
   await sb().from("profiles").insert(fallback);
@@ -60,13 +61,13 @@ export async function saveFood(food: Partial<Food> & { name: string }) {
   if (food.id) {
     await sb().from("foods").update({
       name: food.name, serving: food.serving, calories: food.calories,
-      protein: food.protein, carbs: food.carbs, fat: food.fat,
+      protein: food.protein, carbs: food.carbs, fat: food.fat, fibre: food.fibre,
     }).eq("id", food.id).eq("user_id", id);
   } else {
     await sb().from("foods").insert({
       user_id: id, name: food.name, serving: food.serving ?? "1",
       calories: food.calories ?? 0, protein: food.protein ?? 0,
-      carbs: food.carbs ?? 0, fat: food.fat ?? 0,
+      carbs: food.carbs ?? 0, fat: food.fat ?? 0, fibre: food.fibre ?? 0,
     });
   }
 }
@@ -114,7 +115,7 @@ export async function duplicateDay(from: string, to: string) {
   const copies = rows.map((r) => ({
     user_id: id, food_id: r.food_id, name: r.name, meal: r.meal,
     log_date: to, eaten_at: r.eaten_at, servings: r.servings,
-    calories: r.calories, protein: r.protein, carbs: r.carbs, fat: r.fat,
+    calories: r.calories, protein: r.protein, carbs: r.carbs, fat: r.fat, fibre: r.fibre,
   }));
   await sb().from("logs").insert(copies);
 }

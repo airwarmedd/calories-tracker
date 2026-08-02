@@ -43,6 +43,8 @@ export default function EntryList({
                       <span>{e.calories} kcal</span>
                       <span>·</span>
                       <span>{e.protein}g protein</span>
+                      <span>·</span>
+                      <span>{e.fibre}g fibre</span>
                       {e.eaten_at && (
                         <>
                           <span>·</span>

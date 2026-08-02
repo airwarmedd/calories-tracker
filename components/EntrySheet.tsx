@@ -35,6 +35,7 @@ export default function EntrySheet({
         protein: editing.protein / editing.servings || 0,
         carbs: editing.carbs / editing.servings || 0,
         fat: editing.fat / editing.servings || 0,
+        fibre: editing.fibre / editing.servings || 0,
       }
     : undefined;
 
@@ -168,10 +169,11 @@ export default function EntrySheet({
             </div>
 
             {/* Live macros */}
-            <div className="grid grid-cols-4 gap-2">
+            <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
               {macros && [
                 ["Calories", macros.calories, "kcal"],
                 ["Protein", macros.protein, "g"],
+                ["Fibre", macros.fibre, "g"],
                 ["Carbs", macros.carbs, "g"],
                 ["Fat", macros.fat, "g"],
               ].map(([label, val, unit]) => (

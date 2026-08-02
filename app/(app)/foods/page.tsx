@@ -77,7 +77,7 @@ export default function Foods() {
           ))}
         </div>
         <button
-          onClick={() => setEditing({ name: "", serving: "1", calories: 0, protein: 0, carbs: 0, fat: 0 })}
+          onClick={() => setEditing({ name: "", serving: "1", calories: 0, protein: 0, carbs: 0, fat: 0, fibre: 0 })}
           className="flex items-center gap-1 rounded-full bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-white"
         >
           <Plus size={15} /> New food
@@ -103,7 +103,7 @@ export default function Foods() {
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-sm font-medium">{f.name}</div>
                   <div className="num text-xs text-[var(--muted)]">
-                    {f.serving} · {f.calories} kcal · {f.protein}g P · {f.carbs}g C · {f.fat}g F
+                    {f.serving} · {f.calories} kcal · {f.protein}g P · {f.fibre}g Fb · {f.carbs}g C · {f.fat}g F
                   </div>
                 </div>
                 {mine && (
@@ -157,6 +157,7 @@ function FoodForm({
   const fields: [keyof Food, string, string][] = [
     ["calories", "Calories", "kcal"],
     ["protein", "Protein", "g"],
+    ["fibre", "Fibre", "g"],
     ["carbs", "Carbs", "g"],
     ["fat", "Fat", "g"],
   ];

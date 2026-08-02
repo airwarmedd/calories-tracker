@@ -7,6 +7,7 @@ export type Food = {
   protein: number;
   carbs: number;
   fat: number;
+  fibre: number;
   is_favorite?: boolean;
 };
 
@@ -25,6 +26,7 @@ export type LogEntry = {
   protein: number;
   carbs: number;
   fat: number;
+  fibre: number;
 };
 
 export type WeightEntry = {
@@ -39,22 +41,26 @@ export type Profile = {
   name: string | null;
   calorie_goal: number;
   protein_goal: number;
+  fibre_goal: number;
   units: "kg" | "lb";
 };
 
 export const MEALS: Meal[] = ["Breakfast", "Lunch", "Dinner", "Snack"];
 
-export type Totals = { calories: number; protein: number; carbs: number; fat: number };
+export type Totals = { calories: number; protein: number; carbs: number; fat: number; fibre: number };
 
-export function sumTotals(entries: { calories: number; protein: number; carbs: number; fat: number }[]): Totals {
+export function sumTotals(
+  entries: { calories: number; protein: number; carbs: number; fat: number; fibre: number }[]
+): Totals {
   return entries.reduce(
     (acc, e) => ({
       calories: acc.calories + e.calories,
       protein: acc.protein + e.protein,
       carbs: acc.carbs + e.carbs,
       fat: acc.fat + e.fat,
+      fibre: acc.fibre + e.fibre,
     }),
-    { calories: 0, protein: 0, carbs: 0, fat: 0 }
+    { calories: 0, protein: 0, carbs: 0, fat: 0, fibre: 0 }
   );
 }
 
@@ -70,6 +76,7 @@ export function scale(food: Food, servings: number) {
     protein: round(food.protein * servings, 1),
     carbs: round(food.carbs * servings, 1),
     fat: round(food.fat * servings, 1),
+    fibre: round(food.fibre * servings, 1),
   };
 }
 
@@ -82,10 +89,11 @@ export function calorieColor(consumed: number, goal: number): string {
   return "var(--accent)";
 }
 
-/** Protein bar color: green when goal reached, otherwise accent-dim. */
+/** Green when goal reached, otherwise accent-dim. Used for protein and fibre. */
 export function proteinColor(consumed: number, goal: number): string {
   return consumed >= goal && goal > 0 ? "var(--accent)" : "var(--accent-dim)";
 }
+export const fibreColor = proteinColor;
 
 export function todayISO(): string {
   const d = new Date();

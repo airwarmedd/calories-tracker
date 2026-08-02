@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Plus } from "lucide-react";
 import type { Food, LogEntry, Profile } from "@/lib/nutrition";
-import { sumTotals, calorieColor, proteinColor, todayISO, prettyDate, round } from "@/lib/nutrition";
+import { sumTotals, calorieColor, proteinColor, fibreColor, todayISO, prettyDate, round } from "@/lib/nutrition";
 import { getFoods, getLogs, getProfile, deleteLog } from "@/lib/data";
 import { PageHeader, ProgressBar } from "@/components/ui";
 import EntryList from "@/components/EntryList";
@@ -32,8 +32,10 @@ export default function Dashboard() {
   const totals = sumTotals(logs);
   const calGoal = profile?.calorie_goal ?? 1350;
   const proGoal = profile?.protein_goal ?? 75;
+  const fibGoal = profile?.fibre_goal ?? 30;
   const calLeft = round(calGoal - totals.calories);
   const proLeft = round(proGoal - totals.protein, 1);
+  const fibLeft = round(fibGoal - totals.fibre, 1);
   const recentNames = [...new Set(logs.map((l) => l.name))];
 
   async function remove(e: LogEntry) {
@@ -70,6 +72,16 @@ export default function Dashboard() {
               unit="g"
               color={proteinColor(totals.protein, proGoal)}
             />
+            <div className="sm:col-span-2">
+              <StatBlock
+                label="Fibre"
+                consumed={round(totals.fibre, 1)}
+                goal={fibGoal}
+                left={fibLeft}
+                unit="g"
+                color={fibreColor(totals.fibre, fibGoal)}
+              />
+            </div>
           </div>
 
           {/* Carbs + fat */}

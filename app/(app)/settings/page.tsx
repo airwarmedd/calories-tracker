@@ -29,6 +29,7 @@ export default function Settings() {
       name: p.name,
       calorie_goal: p.calorie_goal,
       protein_goal: p.protein_goal,
+      fibre_goal: p.fibre_goal,
       units: p.units,
     });
     setSaving(false);
@@ -65,6 +66,12 @@ export default function Settings() {
         <Row label="Daily protein goal">
           <div className="flex items-center gap-2">
             <input type="number" value={p.protein_goal} onChange={(e) => set("protein_goal", Number(e.target.value))} className="field num w-28 text-right" />
+            <span className="text-sm text-[var(--muted)]">g</span>
+          </div>
+        </Row>
+        <Row label="Daily fibre goal">
+          <div className="flex items-center gap-2">
+            <input type="number" value={p.fibre_goal} onChange={(e) => set("fibre_goal", Number(e.target.value))} className="field num w-28 text-right" />
             <span className="text-sm text-[var(--muted)]">g</span>
           </div>
         </Row>
